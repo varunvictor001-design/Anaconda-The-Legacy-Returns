@@ -29,7 +29,7 @@ class SNAKE:
         self.body_tl = pg.image.load('Graphics/body_tl.png').convert_alpha()
         self.body_br = pg.image.load('Graphics/body_br.png').convert_alpha()
         self.body_bl = pg.image.load('Graphics/body_bl.png').convert_alpha()
-        self.sound = pg.mixer.Sound('Sound/crunch.wav')
+        self.sound = pg.mixer.Sound('Sound/crunch.wav') if sound_enabled else None
         self.fruit = FRUIT()
 
     def draw_snake(self):
@@ -146,7 +146,8 @@ class SNAKE:
         self.direction = Vector2(0,0)
     
     def play_crunch(self):
-        self.sound.play()
+        if sound_enabled:
+            self.sound.play()
 
 class FRUIT:
     def __init__(self):
@@ -385,6 +386,11 @@ class MAIN:
 
 pg.mixer.pre_init(44100,-16,2,512)
 pg.init()
+try:
+    pg.mixer.init()
+except Exception as e:
+    print("⚠️ Audio disabled:", e)
+sound_enabled = pg.mixer.get_init() is not None
 Opening_font = pg.font.Font('Font/SerpensRegular-7MGE.ttf',90)
 Reset_font = pg.font.Font('Font/SerpensRegular-7MGE.ttf',90)
 score_font = pg.font.Font('Font/PoetsenOne-Regular.ttf',25)
